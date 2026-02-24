@@ -1,0 +1,44 @@
+/* Document example */
+.doc-example .nav-tabs-example .nav-link {
+    padding: 0.35rem 0.65rem;
+    font-size: 12px;
+    color: var(--bs-body-color);
+    text-transform: uppercase;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.doc-example .nav-tabs-example .nav-link.active,
+.doc-example .nav-tabs-example .nav-link:active,
+.doc-example .nav-tabs-example .nav-link.hover,
+.doc-example .nav-tabs-example .nav-link:hover,
+.doc-example .nav-tabs-example .nav-link.focus,
+.doc-example .nav-tabs-example .nav-link:focus {
+    color: var(--bs-primary);
+}
+
+.doc-example .doc-example-content {
+    padding: 1.5rem;
+    font-size: 0.875rem;
+    background-color: var(--bs-body-bg);
+    border: 1px solid color-mix(in sRGB, var(--bs-base-color) 25%, var(--bs-paper-bg));
+    position: relative;
+}
+
+.doc-example .doc-example-content::before {
+    content: attr(data-label);
+    display: block;
+    position: absolute;
+    top: -8px;
+    left: 12px;
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    background-color: inherit;
+    color: var(--bs-secondary-color);
+    padding: 0 5px;
+}
+
+.doc-example .doc-example-content.tab-content {
+    box-shadow: none;
+}

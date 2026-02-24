@@ -1,0 +1,46 @@
+kind: pipeline
+type: docker
+name: deploy
+
+steps:
+  - name: deploy
+    image: appleboy/drone-ssh
+    settings:
+      host: 10.110.52.47
+      key:
+        from_secret: ssh_key
+      command_timeout: 10m
+      script: |
+        APP_DIR="/www/wwwroot/web_83/certificate"
+        PHP="php"
+        COMPOSER="composer"
+        ARTISAN="$PHP artisan"
+
+        echo "🚀 Starting deploy at $(date)"
+        echo "DIR       : $APP_DIR"
+        echo "PHP       : $PHP"
+        echo "COMPOSER  : $COMPOSER"
+        cd $APP_DIR
+
+        echo "📥 Pulling latest changes..."
+        git config --global --add safe.directory $APP_DIR
+        git restore --source=HEAD --staged --worktree .
+        git pull origin main
+
+        echo "🛠️ Install Composer..."
+        $COMPOSER install
+
+        echo "👮 Fix Permission..."
+        chown -R www:www $APP_DIR
+        chown -R root:root $APP_DIR/.git
+        chmod -R 775 $APP_DIR/storage
+        chmod -R 775 $APP_DIR/bootstrap/cache
+        chmod -R 744 $APP_DIR/run_scheduler.sh
+
+        echo "🛠️ Running migrations..."
+        $ARTISAN migrate --force
+
+        echo "🧹 Clearing cache..."
+        $ARTISAN optimize:clear
+
+        echo "✅ Deploy finished at $(date)"

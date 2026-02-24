@@ -1,0 +1,38 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class PurchaseItem extends Model
+{
+    /** @use HasFactory<\Database\Factories\PurchaseItemFactory> */
+    use HasFactory;
+
+    protected $fillable = [
+        'purchase_id',
+        'product_id',
+        'unit_id',
+        'unit_qty',
+        'multiplier',
+        'base_qty',
+        'price',
+        'subtotal',
+    ];
+
+    public function purchase()
+    {
+        return $this->belongsTo(Purchase::class);
+    }
+
+    public function product()
+    {
+        return $this->belongsTo(Product::class);
+    }
+
+    public function unit()
+    {
+        return $this->belongsTo(Unit::class);
+    }
+}
